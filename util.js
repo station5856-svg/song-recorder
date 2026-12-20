@@ -96,3 +96,6 @@ export function singersLabel(group, ids) {
   if (ids.length > 1 && ids.length >= group.members.length) return '전체';
   return group.members.filter(m => ids.includes(m.id)).map(m => m.name).join('·');
 }
+
+// 파일 이름에 쓸 수 없는 글자 빼기
+export const safeName = (s) => String(s || '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '').trim() || '이름없음';

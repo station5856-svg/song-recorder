@@ -18,4 +18,6 @@
 - `record.js` 개인 녹음(가사 자동 스크롤, 카운트다운, MR+목소리 미리듣기, 지연 보정)
 - `audio.js` 오디오 엔진(AudioWorklet 녹음, 구간 디코딩, WAV)
 - `transfer.js` 녹음 내보내기/불러오기(ZIP), `zip.js` ZIP 쓰기/읽기
+- `mix.js` 음원 합치기(MR+목소리, 크기·밀기·울림, WAV)
+- `video.js` 영상 만들기(뮤비+합친 음원+이름별 색 자막, MP4/WebM)
 - `store.js`, `db.js` 저장소

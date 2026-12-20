@@ -1,10 +1,9 @@
 // 녹음 내보내기/불러오기: 학생 녹음(WAV)과 정보(manifest.json)를 ZIP 하나로 묶는다
-import { h, toast, topbar, today, download, memberParts } from './util.js';
+import { h, toast, topbar, today, download, memberParts, safeName as safe } from './util.js';
 import { cfg, setCfg, flushCfg, song as getSong, group as getGroup, getRec, putRec, getRecs, recKey } from './store.js';
 import { makeZip, readZip } from './zip.js';
 
 const MANIFEST = 'manifest.json';
-const safe = (s) => String(s || '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '').trim() || '이름없음';
 const mb = (n) => `${(n / 1048576).toFixed(1)}MB`;
 
 // 지금 파트 배정에서 이 녹음이 몇 번째 파트인지 (없으면 -1)

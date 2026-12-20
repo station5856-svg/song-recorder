@@ -6,6 +6,8 @@ import { renderSetup } from './setup.js';
 import { renderSelect } from './select.js';
 import { renderRecord } from './record.js';
 import { renderTransfer } from './transfer.js';
+import { renderMix } from './mix.js';
+import { renderVideo } from './video.js';
 
 function renderHome(root) {
   root.append(
@@ -17,12 +19,12 @@ function renderHome(root) {
       h('a', { class: 'home-btn main', href: '#/select' }, h('span', {}, '🎧'), h('b', {}, '학생 녹음하기'), h('small', {}, '조 → 이름 → 파트 고르기')),
       h('a', { class: 'home-btn', href: '#/setup' }, h('span', {}, '🛠'), h('b', {}, '교사 설정'), h('small', {}, '곡·가사·타이밍·조·파트')),
       h('a', { class: 'home-btn', href: '#/transfer' }, h('span', {}, '📦'), h('b', {}, '녹음 내보내기/불러오기'), h('small', {}, '파일로 저장 · 다른 컴퓨터로 옮기기')),
-      h('div', { class: 'home-btn disabled' }, h('span', {}, '🎚'), h('b', {}, '음원 합치기 (PC)'), h('small', {}, '2단계에서 추가')),
-      h('div', { class: 'home-btn disabled' }, h('span', {}, '🎬'), h('b', {}, '영상 만들기 (PC)'), h('small', {}, '3단계에서 추가'))),
+      h('a', { class: 'home-btn', href: '#/mix' }, h('span', {}, '🎚'), h('b', {}, '음원 합치기 (PC)'), h('small', {}, '반주와 목소리를 한 곡으로')),
+      h('a', { class: 'home-btn', href: '#/video' }, h('span', {}, '🎬'), h('b', {}, '영상 만들기 (PC)'), h('small', {}, '뮤비에 노래와 자막 넣기'))),
     h('p', { class: 'foot' }, `곡 ${cfg.songs.length}개 · 조 ${cfg.groups.length}개 · 모든 파일은 이 기기 안에만 저장돼요`));
 }
 
-const routes = { '': renderHome, setup: renderSetup, select: renderSelect, rec: renderRecord, transfer: renderTransfer };
+const routes = { '': renderHome, setup: renderSetup, select: renderSelect, rec: renderRecord, transfer: renderTransfer, mix: renderMix, video: renderVideo };
 let cleanup = null;
 let navId = 0;
 

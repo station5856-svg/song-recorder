@@ -200,3 +200,11 @@ select.inp { appearance: auto; }
 
 #toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); background: #000c; color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 15px; opacity: 0; pointer-events: none; transition: .25s; z-index: 100; max-width: 90vw; text-align: center; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* 음원 합치기·영상 만들기 */
+.mix-row { border-top: 1px solid var(--line); padding: 4px 0; }
+.mix-name { flex: none; }
+.mix-text { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vcanvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; margin-bottom: 10px; }
+fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset:disabled, .btn:disabled { opacity: .5; cursor: default; }
