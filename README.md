@@ -17,4 +17,5 @@
 - `select.js` 조 → 조원 → 파트 선택
 - `record.js` 개인 녹음(가사 자동 스크롤, 카운트다운, MR+목소리 미리듣기, 지연 보정)
 - `audio.js` 오디오 엔진(AudioWorklet 녹음, 구간 디코딩, WAV)
+- `transfer.js` 녹음 내보내기/불러오기(ZIP), `zip.js` ZIP 쓰기/읽기
 - `store.js`, `db.js` 저장소

@@ -46,4 +46,5 @@ export const recKey = (gid, mid, pkey) => `${gid}|${mid}|${pkey}`;
 export const getRec = (key) => db.get('recs', key);
 export const putRec = (key, rec) => db.put('recs', key, rec);
 export const delRec = (key) => db.del('recs', key);
+export const getRecs = () => db.getAll('recs');
 export async function recKeys() { return new Set(await db.keys('recs')); }
