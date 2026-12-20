@@ -4,9 +4,11 @@ import { group as getGroup, song as getSong, getRec, putRec, recKey } from './st
 import * as A from './audio.js';
 
 const PRE = 4;            // 파트 시작 몇 초 전부터 원곡 재생
-const POST = 1.0;         // 파트 끝난 뒤 몇 초 더 재생
-const KEEP_BEFORE = 0.5;  // 저장할 녹음: 파트 시작 0.5초 전부터
-const KEEP_AFTER = 0.8;   // 파트 끝 0.8초 후까지
+const POST = 1.8;         // 파트 끝난 뒤 몇 초 더 재생
+const KEEP_BEFORE = 1.0;  // 저장할 녹음: 파트 시작 1초 전부터 (앞사람 끝 음과 자연스럽게 겹치도록)
+const KEEP_AFTER = 1.5;   // 파트 끝 1.5초 후까지 (끝 음을 끄는 여유)
+const FADE_IN = 0.15;     // 여유 구간의 시작과 끝은 서서히 커지고 작아진다
+const FADE_OUT = 0.5;
 
 const LAT_KEY = 'idol.latencyMs';
 export function getLatency() { try { return Number(localStorage.getItem(LAT_KEY)) || 0; } catch (e) { return 0; } }
@@ -140,7 +142,7 @@ export function renderRecord(root, [gid, mid, pkey]) {
             saved ? big('▶ 저장된 녹음', 'sub', playSaved) : null));
         break;
       case 'rec':
-        msg.textContent = '원곡을 들으며 내 가사를 불러요!';
+        msg.textContent = '원곡을 들으며 내 가사를 불러요! 끝 음은 끊지 말고 자연스럽게 마무리해요.';
         ctrls.append(big('■ 그만하기', '', cancelRec));
         break;
       case 'practice':
@@ -264,8 +266,9 @@ export function renderRecord(root, [gid, mid, pkey]) {
       const a = Math.max(0, -i0), b = Math.min(d.length, n - i0);
       if (b > a) out.set(d.subarray(a, b), i0 + a);
     }
-    const fade = Math.min(n >> 1, Math.round(0.03 * sr));
-    for (let i = 0; i < fade; i++) { const k = i / fade; out[i] *= k; out[n - 1 - i] *= k; }
+    const fi = Math.min(n >> 1, Math.round(FADE_IN * sr)), fo = Math.min(n >> 1, Math.round(FADE_OUT * sr));
+    for (let i = 0; i < fi; i++) out[i] *= i / fi;
+    for (let i = 0; i < fo; i++) out[n - 1 - i] *= i / fo;
     return { data: out, start: w0, sr, peak: A.peakOf(out) };
   }
 
