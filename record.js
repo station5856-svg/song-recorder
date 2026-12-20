@@ -53,12 +53,10 @@ export function renderRecord(root, [gid, mid, pkey]) {
     const ln = s.lines[i];
     const mine = i >= part.first && i <= part.last;
     const who = g.assign[i] || [];
-    const fill = h('span', { class: 'fill' }, ln.text);
     const el = h('div', { class: 'lyr ' + (mine ? 'mine' : 'other') + (i > part.last ? ' after' : '') },
       h('div', { class: 'who' }, mine ? (who.length > 1 ? `🎤 나 + ${singersLabel(g, who.filter(x => x !== mid))}` : '🎤 내 차례') : (singersLabel(g, who) || '—')),
-      h('div', { class: 'txt' }, fill));
-    if (mine) el.style.setProperty('--hl', m.color);
-    items.push({ el, fill, ln });
+      h('div', { class: 'txt' }, ln.text));
+    items.push({ el, ln });
     lyr.append(el);
   }
 
@@ -93,19 +91,9 @@ export function renderRecord(root, [gid, mid, pkey]) {
   // ---------- 그리기
   let curIdx = -2;
   function draw(t) {
+    // 가장 최근에 시작한 줄이 가운데 오도록 스크롤만 한다 (글자 하이라이트 없음)
     let cur = -1;
-    items.forEach((it, i) => {
-      const { ln, el, fill } = it;
-      let p = 0;
-      if (t != null && ln.start != null) {
-        const end = ln.end != null ? ln.end : ln.start + 3;
-        if (t >= end) p = 100;
-        else if (t > ln.start) { p = (t - ln.start) / (end - ln.start) * 100; cur = i; }
-      }
-      fill.style.setProperty('--p', p.toFixed(1) + '%');
-      el.classList.toggle('cur', i === cur);
-      el.classList.toggle('past', p >= 100);
-    });
+    if (t != null) items.forEach(({ ln }, i) => { if (ln.start != null && t > ln.start) cur = i; });
     if (cur !== curIdx) {
       curIdx = cur;
       const target = cur >= 0 ? items[cur].el : items[part.first - lo].el;

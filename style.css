@@ -166,23 +166,13 @@ select.inp { appearance: auto; }
 .stage { position: relative; flex: 1; min-height: 46vh; display: flex; }
 .lyrics { flex: 1; overflow-y: auto; padding: 22vh 4px; max-height: 52vh; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
 .lyrics::-webkit-scrollbar { display: none; }
-.lyr { padding: 10px 6px; transition: opacity .2s, transform .2s; }
+.lyr { padding: 10px 6px; }
 .lyr .who { font-size: 13px; color: var(--muted); margin-bottom: 2px; }
 .lyr .txt { word-break: keep-all; overflow-wrap: anywhere; }
-.lyr .fill {
-  --p: 0%;
-  --base: #8d82b0;
-  background-image: linear-gradient(90deg, var(--hl, #ffffff) var(--p), var(--base) var(--p));
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
-}
 .lyr.other { opacity: .5; font-size: 19px; }
-.lyr.other .fill { --hl: #e5e0f5; --base: #7a6f9c; }
-.lyr.other.cur { opacity: .8; }
+.lyr.other .txt { color: var(--muted); }
 .lyr.mine { font-size: 31px; font-weight: 800; line-height: 1.3; }
-.lyr.mine .fill { --base: #f4f0ff; }
 .lyr.mine .who { color: var(--yellow); font-weight: 700; font-size: 14px; }
-.lyr.mine.cur { transform: scale(1.03); transform-origin: left center; }
 .lyr.after { opacity: .35; }
 
 .countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 140px; font-weight: 900; color: #fff; text-shadow: 0 0 30px var(--pink), 0 0 60px var(--purple); pointer-events: none; background: rgba(22, 13, 43, .55); border-radius: var(--radius); }
