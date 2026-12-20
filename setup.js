@@ -131,7 +131,7 @@ function songEditor(root, id) {
     filesCard.replaceChildren(
       h('h2', {}, '2. 파일 불러오기'),
       h('p', { class: 'hint' }, '파일은 인터넷에 올라가지 않고 이 기기의 브라우저 안에만 저장돼요. 휴대폰에는 원곡·MR, PC에는 원곡·MR·뮤비를 불러오세요.'),
-      FILE_KINDS.map(([kind, label, accept]) => {
+      ...FILE_KINDS.map(([kind, label, accept]) => {
         const has = keys.has(fileKey(s.id, kind));
         const inp = h('input', {
           type: 'file', accept, hidden: true, onchange: async (e) => {
