@@ -14,6 +14,23 @@ const LAT_KEY = 'idol.latencyMs';
 export function getLatency() { try { return Number(localStorage.getItem(LAT_KEY)) || 0; } catch (e) { return 0; } }
 function setLatency(v) { try { localStorage.setItem(LAT_KEY, String(v)); } catch (e) { /* 무시 */ } }
 
+// 마이크 오류를 쉬운 말로 (마이크 오류가 아니면 null)
+export function micMessage(e) {
+  switch (e && e.name) {
+    case 'NotFoundError':
+    case 'OverconstrainedError':
+      return '🎤 마이크를 찾을 수 없어요.\n\n마이크나 마이크 달린 이어폰(헤드셋)을 연결한 뒤 새로고침(Ctrl+F5)하고 다시 "준비하기"를 눌러 주세요.\n\n· 데스크톱은 본체에 마이크가 없는 경우가 많아요. USB 헤드셋이 가장 쉬워요.\n· 휴대폰 이어폰을 초록색 구멍에만 꽂으면 마이크는 연결되지 않아요.\n· 윈도우 설정 → 시스템 → 소리 → 입력에 마이크가 보이는지 확인해 주세요.';
+    case 'NotAllowedError':
+    case 'SecurityError':
+      return '🎤 마이크 사용이 막혀 있어요.\n\n주소창 왼쪽 아이콘을 눌러 마이크를 "허용"으로 바꾼 뒤 새로고침해 주세요.\n\n그래도 안 되면 윈도우 설정 → 개인 정보 및 보안 → 마이크에서 "앱이 마이크에 액세스하도록 허용"이 켜져 있는지 확인해 주세요.';
+    case 'NotReadableError':
+    case 'AbortError':
+      return '🎤 마이크를 켤 수 없어요.\n\n다른 프로그램(줌, 팀즈, 녹음기 등)이나 다른 탭이 마이크를 쓰고 있을 수 있어요. 그 프로그램을 끄고 새로고침해 주세요.\n\n마이크를 뺐다가 다시 꽂아 보는 것도 방법이에요.';
+    default:
+      return null;
+  }
+}
+
 export function renderRecord(root, [gid, mid, pkey]) {
   const g = getGroup(gid);
   const s = g && getSong(g.songId);
@@ -193,8 +210,7 @@ export function renderRecord(root, [gid, mid, pkey]) {
     } catch (e) {
       console.error(e);
       state = 'init';
-      const name = e && e.name;
-      alert(name === 'NotAllowedError' ? '마이크 사용이 막혀 있어요. 브라우저 주소창의 설정에서 마이크를 "허용"으로 바꿔 주세요.' : ('준비하지 못했어요: ' + (e && e.message || e)));
+      alert(micMessage(e) || ('준비하지 못했어요: ' + (e && e.message || e)));
     }
     if (alive) renderCtrls();
   }
@@ -211,7 +227,7 @@ export function renderRecord(root, [gid, mid, pkey]) {
     const c = A.getCtx();
     await c.resume();
     if (mode === 'rec' && !A.isReady()) {
-      try { await A.ensureMic(); await A.startCapture(); } catch (e) { alert('마이크를 쓸 수 없어요: ' + e.message); return; }
+      try { await A.ensureMic(); await A.startCapture(); } catch (e) { alert(micMessage(e) || ('마이크를 쓸 수 없어요: ' + (e && e.message || e))); return; }
     }
     const src = c.createBufferSource();
     src.buffer = origSeg;
